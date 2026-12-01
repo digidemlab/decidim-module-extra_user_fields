@@ -1,0 +1,213 @@
+---
+sv:
+  activemodel:
+    attributes:
+      user:
+        age_range: Hur gammal är du?
+        country: Land
+        date_of_birth: Födelsedatum
+        gender: Vilket kön identifierar du dig med?
+        location: Plats
+        phone_number: Telefonnummer
+        postal_code: Postnummer
+        statutory_representative_email: Företrädarens e-postadress
+        underage: Minderårig
+    errors:
+      models:
+        user:
+          attributes:
+            date_of_birth:
+              future: får inte vara i framtiden
+              too_young: är inte giltigt. Du måste vara minst %{minimum_age} år gammal
+              underage: ogiltigt. Om du är minderårig måste du ha målsmans tillstånd
+  decidim:
+    admin:
+      actions:
+        export: Exportera
+      exports:
+        export_as: Exportera %{export_format}
+      extra_user_fields:
+        benchmarking:
+          export_name: Jämförelse
+          menu_title: Jämförelse
+          no_data: Inga deltagandedata hittades för de valda utrymmena.
+          select_spaces: Välj deltagandeutrymmen att jämföra
+          select_spaces_prompt: Välj ett eller flera deltagandeutrymmen att jämföra.
+          table_label: Jämförelsetabell
+          title: Jämförande statistik mellan utrymmen
+        insights:
+          column_total: Kolumnsumma
+          description: Utforska deltagarnas aktivitet utifrån profildimensioner.
+            Välj ett mått och två profilfält för att se hur deltagandet fördelas.
+          export_name: Insikter
+          fields:
+            age_span: Åldersspann
+            country: Land
+            gender: Kön
+            location: Plats
+            postal_code: Postnummer
+          legend:
+            fewer: Färre
+            higher_total: Högre summa
+            lower_total: Lägre summa
+            more: Fler
+            non_specified: Ej angivet / Vill inte uppge
+          menu_title: Insikter
+          metrics:
+            budget_votes: Budgetröster
+            comments: Kommentarer
+            participants: Deltagare
+            proposals_created: Skapade förslag
+            proposals_supported: Stödda förslag
+          no_data: Inga deltagandedata hittades för detta utrymme med de valda kriterierna.
+          non_specified: Ej angivet / Vill inte uppge
+          pivot_table_label: Tabell över deltagandedata
+          row_total: Radsumma
+          selectors:
+            cols: Kolumner (X-axel)
+            metric: Mått
+            rows: Rader (Y-axel)
+          title: Insikter för deltagandeutrymme
+        menu:
+          title: Hantera extra användarfält
+    components:
+      extra_user_fields:
+        name: Extra användarfält
+    extra_user_fields:
+      admin:
+        exports:
+          users: Deltagare
+        extra_user_fields:
+          aria:
+            enabled: aktiverad
+            required: obligatorisk
+          boolean_fields:
+            ngo:
+              description: Detta är ett booleskt fält. Användaren kan kryssa i om
+                hen är en NGO
+              label: Aktivera NGO-fält
+          fields:
+            age_range:
+              description: Detta fält är en lista med åldersintervall. Användaren
+                måste välja ett åldersintervall
+              label: Åldersintervall
+            country:
+              description: Detta fält är en lista med länder. Användaren måste välja
+                ett land
+              label: Land
+            date_of_birth:
+              description: Detta är ett datumfält. Användaren måste ange ett födelsedatum
+                med hjälp av en datumväljare
+              label: Födelsedatum
+              minimum_age: Lägsta ålder
+              minimum_age_help: Deltagare som är yngre än denna ålder kan inte registrera
+                sig. Använd 0 för att endast förbjuda födelsedatum i framtiden.
+            gender:
+              description: Detta fält är en lista med kön. Användaren måste välja
+                ett kön
+              label: Kön
+            location:
+              description: Detta är ett textfält. Användaren måste fylla i en plats
+              label: Plats
+            phone_number:
+              description: Detta är ett telefonfält. Användaren måste fylla i ett
+                telefonnummer
+              label: Telefonnummer
+              pattern: Valideringsmönster för telefonnummer (reguljärt uttryck)
+              pattern_help_html: Kopiera detta reguljära uttryck <code class="label">^(\+34|0034|34)?[
+                -]*[6-9][ -]*([0-9][ -]*){8}$</code> för att validera detta telefonformat
+                +34999111222. Du kan granska och testa det reguljära uttrycket <a href="https://rubular.com/r/dJZGjlLIadxElo"
+                target="_blank">här</a>.
+              placeholder: Platshållare för telefonnummer
+            postal_code:
+              description: Detta är ett textfält. Användaren måste fylla i ett postnummer
+              label: Postnummer
+            underage:
+              description: Detta är ett booleskt fält. Användaren kan kryssa i om
+                hen är minderårig
+              label: Aktivera fält för målsmans tillstånd
+              limit: Detta anger åldersgränsen (t.ex. 18 år)
+              limit_label: Åldersgräns
+          form:
+            callout:
+              help: Aktivera funktionen för extra användarfält för att kunna hantera
+                extra fält i registreringsformuläret. Även om alternativet är ikryssat
+                uppdateras registreringsformuläret endast om minst ett extra fält
+                är aktiverat
+            extra_user_fields:
+              extra_user_fields_enabled: Aktivera extra användarfält
+              section: Tillgängliga extra fält för registreringsformuläret
+              section_extras: Ytterligare anpassade fält
+              section_extras_description: Om du har konfigurerat extra användarfält
+                kan du hantera dem här (se avsnittet "Konfiguration via en initializer"
+                i pluginets README).
+              table:
+                enabled: Aktiverad
+                field: Fält
+                required: Obligatorisk
+            global:
+              title: Aktivera / inaktivera funktionen
+            states:
+              disabled: Inaktiverad
+              enabled: Aktiverad
+              optional: Valfri
+              required: Obligatorisk
+          index:
+            save: Spara konfiguration
+            title: Hantera extra användarfält
+          select_fields:
+            participant_type:
+              description: Detta fält är en lista med deltagartyper. Om det är ikryssat
+                måste användaren välja en deltagartyp
+              label: Aktivera fält för deltagartyp
+          text_fields:
+            motto:
+              description: Detta är ett textfält. Om det är ikryssat kan användaren
+                fylla i en personlig fras eller devis
+              label: Aktivera fältet "Mitt motto"
+          update:
+            failure: Ett fel uppstod vid uppdateringen
+            success: Extra användarfält har uppdaterats i organisationen
+      age_ranges:
+        17_to_30: 17 till 30
+        31_to_60: 31 till 60
+        61_or_more: 61 eller äldre
+        prefer_not_to_say: Vill inte uppge
+        up_to_16: 16 eller yngre
+      boolean_fields:
+        ngo:
+          label: Jag är medlem i en icke-statlig organisation (NGO)
+      errors:
+        select_fields: Fältet "%{field}" är inte giltigt.
+      force_extra_user_fields:
+        redirect_message: Slutför din profilinformation innan du fortsätter.
+      genders:
+        female: Kvinna
+        male: Man
+        other: Annat
+        prefer_not_to_say: Vill inte uppge
+      insight_age_spans:
+        21_to_30: 21 till 30
+        31_to_40: 31 till 40
+        41_to_50: 41 till 50
+        51_to_60: 51 till 60
+        61_or_more: Över 60
+        up_to_20: Under 20
+      registration_form:
+        signup:
+          legend: Mer information
+          underage: Jag är under %{limit} år gammal och samtycker till att få målsmans tillstånd
+      select_fields:
+        participant_type:
+          label: Deltar du som privatperson eller officiellt på uppdrag av en organisation?
+      text_fields:
+        motto:
+          label: Vad är ditt motto?
+    statutory_representative:
+      inform:
+        body: |
+          Hej,
+          Du har utsetts till juridisk företrädare för %{name} i samband med registreringen hos %{organization}.
+          Med vänliga hälsningar,
+          Teamet på %{organization}
+        subject: Du har utsetts till juridisk företrädare
